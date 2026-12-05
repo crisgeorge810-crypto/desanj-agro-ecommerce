@@ -1,1 +1,278 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d27">
+<title>DESAN-J Agro Chemical | Online Store</title>
+<meta name="description" content="Shop agricultural chemicals, fertilizers, spraying equipment and farm supplies from DESAN-J Concepts & Services.">
+<style>
+:root{--green:#123d27;--green2:#1c6039;--gold:#e5b84f;--cream:#fffaf0;--white:#fff;--text:#26332a;--muted:#68756b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7f2;color:var(--text)}
+header{background:var(--green);color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:60px;height:60px;object-fit:contain;background:white;border-radius:50%}
+.brand-name{font-size:24px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.brand small{display:block;color:white;font-size:11px;margin-top:4px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
+nav a:hover{color:var(--gold)}
+.cart-button{background:var(--gold);border:0;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(120deg,#0b301d,#1c6039);color:white;padding:65px 6%;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 15px;color:var(--gold)}
+.hero p{font-size:18px;line-height:1.7;max-width:720px;margin:0 auto 24px}
+.gold-button{display:inline-block;background:var(--gold);color:#183421;padding:14px 23px;border-radius:7px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.section{padding:38px 5%;max-width:1250px;margin:auto}
+.section h2{color:var(--green);font-size:27px}
+.intro{text-align:center;line-height:1.7;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px;margin:25px 0}
+.category{background:white;border:1px solid #e4e9df;border-radius:10px;padding:18px 10px;text-align:center;cursor:pointer;font-weight:bold;color:var(--green)}
+.category:hover,.category.active{background:var(--green);color:white}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.toolbar input{padding:13px;border:1px solid #ccd5ca;border-radius:7px;font-size:15px;flex:1;min-width:200px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.product{background:white;border:1px solid #e4e9df;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #173b2510;display:flex;flex-direction:column}
+.product-image{height:155px;background:#edf3e9;display:flex;align-items:center;justify-content:center;font-size:48px}
+.product-info{padding:17px;display:flex;flex-direction:column;flex:1}
+.product-info small{color:var(--green2);font-weight:bold;text-transform:uppercase}
+.product-info h3{margin:9px 0;font-size:18px}
+.product-info p{color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+.price{font-weight:bold;color:var(--green);margin:10px 0}
+.add-button{background:var(--green);color:white;border:0;padding:12px;border-radius:7px;font-weight:bold;cursor:pointer}
+.notice{background:#fff4d9;border-left:4px solid var(--gold);padding:15px;border-radius:5px;line-height:1.6;margin:22px 0}
+.about{background:white;border-radius:12px;padding:25px;line-height:1.8}
+footer{background:var(--green);color:white;text-align:center;padding:30px 15px;line-height:1.8}
+footer strong{color:var(--gold)}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:white;border-radius:12px;padding:23px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:none;font-size:25px;cursor:pointer}
+.cart-line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:12px 0}
+.cart-line button{border:0;background:#fce5e5;color:#9b2222;border-radius:5px;padding:5px 9px}
+.total{font-size:20px;font-weight:bold;color:var(--green);margin:18px 0}
+.form-field{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd5ca;border-radius:6px;font-size:15px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{padding:48px 5%}.section{padding:30px 4%}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <img src="assets/desanj-logo.png" alt="DESAN-J official logo" onerror="this.style.display='none'">
+  <div>
+   <div class="brand-name">DESAN-J</div>
+   <small>CONCEPTS & SERVICES · AGRO CHEMICAL</small>
+  </div>
+ </div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#products">Shop</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <button class="cart-button" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<section class="hero" id="home">
+ <h1>Growing Better Farms Together</h1>
+ <p>Your agricultural shopping destination for crop protection products, fertilizers, spraying equipment and essential farm supplies.</p>
+ <a href="#products" class="gold-button">Shop Farm Products</a>
+ <p style="font-size:14px;color:#f6dfaa;margin-top:22px"><strong>In God we Excell!</strong></p>
+</section>
+
+<main>
+<section class="section">
+ <h2 style="text-align:center">Welcome to DESAN-J Agro Chemical</h2>
+ <p class="intro">We serve farmers, agricultural businesses, distributors and individuals with agricultural products and equipment. Explore our departments and contact us for availability and prices.</p>
+
+ <div class="categories">
+  <button class="category active" onclick="filterCategory('All',this)">🌾 All Products</button>
+  <button class="category" onclick="filterCategory('Insecticides',this)">🐛 Insecticides</button>
+  <button class="category" onclick="filterCategory('Fungicides',this)">🍃 Fungicides</button>
+  <button class="category" onclick="filterCategory('Herbicides',this)">🌱 Herbicides</button>
+  <button class="category" onclick="filterCategory('Fertilizers',this)">🌿 Fertilizers</button>
+  <button class="category" onclick="filterCategory('Sprayers',this)">🚿 Sprayers</button>
+  <button class="category" onclick="filterCategory('Farm Supplies',this)">🧰 Farm Supplies</button>
+ </div>
+</section>
+
+<section class="section" id="products">
+ <h2>Shop Our Products</h2>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="Search products..." oninput="renderProducts()">
+ </div>
+
+ <div class="notice">
+  <strong>Product information:</strong> Prices and availability are confirmed by DESAN-J before an order is accepted. Always follow the manufacturer's product label and applicable agricultural safety instructions.
+ </div>
+
+ <div class="products" id="productList"></div>
+</section>
+
+<section class="section" id="about">
+ <div class="about">
+  <h2>About DESAN-J Concepts & Services</h2>
+  <p>DESAN-J Agro Chemical is committed to supporting farmers and agricultural businesses with agricultural chemicals, crop protection products, fertilizers, spraying equipment and farm supplies.</p>
+  <p>Our aim is to make it easier for customers to discover products, request prices and place orders through one convenient online shopping platform.</p>
+  <p><strong style="color:var(--green)">Our motto: In God we Excell!</strong></p>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="about">
+  <h2>Contact DESAN-J</h2>
+  <p>For product enquiries, wholesale requests, availability and orders, contact our business team.</p>
+  <p><strong>Business:</strong> DESAN-J Concepts & Services</p>
+  <p><strong>Location:</strong> Ikom, Cross River State, Nigeria</p>
+  <p><strong>Phone / WhatsApp:</strong> Contact details will be added when provided by the business owner.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <strong>DESAN-J CONCEPTS & SERVICES</strong><br>
+ Agro Chemical · Agricultural Products · Farm Equipment<br>
+ In God we Excell!<br>
+ <small>© <span id="year"></span> DESAN-J. All rights reserved.</small>
+</footer>
+
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>Your Shopping Cart</h2>
+   <button class="close" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total" id="cartTotal">Total: Price on request</div>
+  <p style="font-size:13px;color:#68756b">This first version prepares an order request on your device. Live payments and online order submission will be connected in a later stage.</p>
+  <h3>Customer Details</h3>
+  <form onsubmit="submitOrder(event)">
+   <label>Full name</label>
+   <input class="form-field" id="customerName" required placeholder="Your full name">
+   <label>Phone number</label>
+   <input class="form-field" id="customerPhone" required type="tel" placeholder="Your phone number">
+   <label>Delivery address</label>
+   <textarea class="form-field" id="customerAddress" required rows="3" placeholder="Your delivery address"></textarea>
+   <button class="gold-button" type="submit" style="width:100%">Prepare Order Request</button>
+  </form>
+ </div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Insecticide Products",category:"Insecticides",description:"Agricultural insecticide products. Ask us for available brands and pack sizes.",icon:"🐛"},
+{id:2,name:"Pesticide Products",category:"Insecticides",description:"Crop protection products. Contact us to confirm availability.",icon:"🌿"},
+{id:3,name:"Fungicide Products",category:"Fungicides",description:"Fungicide options for crop protection, including enquiries about black pod disease products.",icon:"🍃"},
+{id:4,name:"Herbicide Products",category:"Herbicides",description:"Herbicide products for farm weed management. Check the product label for approved use.",icon:"🌱"},
+{id:5,name:"NPK Fertilizer",category:"Fertilizers",description:"NPK fertilizer options. Contact us for available formulations and pack sizes.",icon:"🌾"},
+{id:6,name:"Urea Fertilizer",category:"Fertilizers",description:"Urea fertilizer. Ask for current stock and packaging options.",icon:"🌿"},
+{id:7,name:"Organic Fertilizer",category:"Fertilizers",description:"Organic fertilizer products for agricultural use.",icon:"🌱"},
+{id:8,name:"Jacto Sprayers",category:"Sprayers",description:"Ask about available Jacto spraying equipment and accessories.",icon:"🚿"},
+{id:9,name:"Pulse Sprayers",category:"Sprayers",description:"Ask about available Pulse sprayers and equipment.",icon:"🚿"},
+{id:10,name:"Ops Mataki Equipment",category:"Sprayers",description:"Ask us about availability and specifications.",icon:"🧰"},
+{id:11,name:"Moto Blow Equipment",category:"Sprayers",description:"Ask about available Moto Blow equipment and accessories.",icon:"🛠️"},
+{id:12,name:"Solo Sprayers",category:"Sprayers",description:"Ask about available Solo sprayers and accessories.",icon:"🚿"},
+{id:13,name:"Farm Tools & Accessories",category:"Farm Supplies",description:"Useful agricultural tools, accessories and farm supplies.",icon:"🧰"}
+];
+
+let selectedCategory="All";
+let cart=[];
+
+function renderProducts(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>
+  (selectedCategory==="All"||p.category===selectedCategory)&&
+  (p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term)||p.description.toLowerCase().includes(term))
+ );
+ const area=document.getElementById("productList");
+ if(!list.length){
+  area.innerHTML='<div class="empty">No matching products found.</div>';
+  return;
+ }
+ area.innerHTML=list.map(p=>`
+  <article class="product">
+   <div class="product-image">${p.icon}</div>
+   <div class="product-info">
+    <small>${p.category}</small>
+    <h3>${p.name}</h3>
+    <p>${p.description}</p>
+    <div class="price">Price on request</div>
+    <button class="add-button" onclick="addToCart(${p.id})">Add to Cart</button>
+   </div>
+  </article>`).join("");
+}
+
+function filterCategory(category,button){
+ selectedCategory=category;
+ document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
+}
+
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ const existing=cart.find(item=>item.id===id);
+ if(existing)existing.quantity++;
+ else cart.push({...product,quantity:1});
+ updateCart();
+ alert(product.name+" added to cart.");
+}
+
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.quantity,0);
+ const area=document.getElementById("cartItems");
+ if(!cart.length){
+  area.innerHTML='<div class="empty">Your cart is empty.</div>';
+ }else{
+  area.innerHTML=cart.map(item=>`
+   <div class="cart-line">
+    <div><strong>${item.name}</strong><br><small>Quantity: ${item.quantity}</small></div>
+    <button onclick="removeFromCart(${item.id})">Remove</button>
+   </div>`).join("");
+ }
+ document.getElementById("cartTotal").textContent="Total: Price on request";
+}
+
+function removeFromCart(id){
+ cart=cart.filter(item=>item.id!==id);
+ updateCart();
+}
+
+function openCart(){
+ updateCart();
+ document.getElementById("cartModal").style.display="flex";
+}
+function closeCart(){
+ document.getElementById("cartModal").style.display="none";
+}
+
+function submitOrder(event){
+ event.preventDefault();
+ if(!cart.length){
+  alert("Please add products to your cart first.");
+  return;
+ }
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const lines=cart.map(item=>item.name+" x "+item.quantity).join("\n");
+ const message="DESAN-J ORDER REQUEST\n\nCustomer: "+name+"\nPhone: "+phone+"\nDelivery address: "+address+"\n\nProducts:\n"+lines+"\n\nPlease confirm prices and availability.";
+ const blob=new Blob([message],{type:"text/plain"});
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(blob);
+ link.download="DESAN-J-order-request.txt";
+ link.click();
+ URL.revokeObjectURL(link.href);
+ alert("Your order request has been prepared as a text file. It has not yet been sent to DESAN-J.");
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
