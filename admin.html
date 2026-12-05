@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d27">
+<title>DESAN-J Owner Dashboard</title>
+<style>
+:root{--green:#123d27;--green2:#1c6039;--gold:#e5b84f;--bg:#f3f6f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#253329}
+header{background:var(--green);color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h1{margin:0;color:var(--gold)}
+header a{color:white;text-decoration:none}
+main{max-width:1200px;margin:auto;padding:25px 4%}
+h2{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{background:white;padding:20px;border-radius:10px}
+.stat strong{display:block;font-size:28px;color:var(--green);margin-top:8px}
+.panel{background:white;padding:20px;border-radius:12px;margin-top:22px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd6ca;border-radius:7px;font-size:15px;margin:6px 0 13px}
+label{font-size:13px;font-weight:bold}
+button{border:0;border-radius:7px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--green);color:white}
+.gold{background:var(--gold);color:#183421}
+.danger{background:#fbe6e6;color:#9b2020}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e8ece7;font-size:14px}
+th{background:#edf3e9;color:var(--green)}
+.notice{background:#fff4d9;padding:14px;border-left:4px solid var(--gold);line-height:1.6;margin-top:15px}
+footer{text-align:center;padding:25px;color:#647267}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>DESAN-J OWNER</h1>
+  <small>CONCEPTS & SERVICES · AGRO CHEMICAL</small>
+ </div>
+ <a href="index.html">← View Online Store</a>
+</header>
+
+<main>
+ <h2>Business Dashboard</h2>
+ <p>Manage your products, selling prices and stock.</p>
+
+ <div class="stats">
+  <div class="stat">Products Registered<strong id="productCount">0</strong></div>
+  <div class="stat">Units in Stock<strong id="stockCount">0</strong></div>
+  <div class="stat">Products with Prices<strong id="pricedCount">0</strong></div>
+ </div>
+
+ <section class="panel">
+  <h2 id="formTitle">Add New Product</h2>
+  <form id="productForm">
+   <input type="hidden" id="productId">
+
+   <div class="grid">
+    <div>
+     <label>Product Name</label>
+     <input id="name" required placeholder="Enter product name">
+    </div>
+    <div>
+     <label>Category</label>
+     <select id="category">
+      <option>Insecticides</option>
+      <option>Fungicides</option>
+      <option>Herbicides</option>
+      <option>Fertilizers</option>
+      <option>Sprayers</option>
+      <option>Farm Supplies</option>
+     </select>
+    </div>
+    <div>
+     <label>Selling Price (₦)</label>
+     <input id="price" type="number" min="0" step="0.01" placeholder="Enter price">
+    </div>
+    <div>
+     <label>Stock Quantity</label>
+     <input id="stock" type="number" min="0" step="1" value="0" required>
+    </div>
+   </div>
+
+   <label>Product Description</label>
+   <textarea id="description" rows="3" placeholder="Enter product information"></textarea>
+
+   <div class="actions">
+    <button class="primary" type="submit">Save Product</button>
+    <button class="gold" type="button" onclick="resetForm()">Clear Form</button>
+   </div>
+  </form>
+ </section>
+
+ <section class="panel">
+  <h2>Product Catalogue</h2>
+  <input id="search" placeholder="Search products..." oninput="render()">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Product</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Actions</th>
+     </tr>
+    </thead>
+    <tbody id="productRows"></tbody>
+   </table>
+  </div>
+  <p id="emptyMessage">No products added yet.</p>
+ </section>
+
+ <section class="panel">
+  <h2>Product Backup</h2>
+  <p>Download a copy of your product catalogue.</p>
+  <div class="actions">
+   <button class="primary" onclick="exportData()">Download Backup</button>
+   <button class="gold" onclick="document.getElementById('importFile').click()">Restore Backup</button>
+   <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importData(event)">
+  </div>
+ </section>
+
+ <div class="notice">
+  <strong>Important:</strong> This first version stores products in the current browser on this device. Secure owner login, central database, online backup and multi-device synchronization will be added in later stages.
+ </div>
+</main>
+
+<footer>
+ DESAN-J CONCEPTS & SERVICES<br>
+ In God we Excell!
+</footer>
+
+<script>
+const STORAGE_KEY="desanj_products_v1";
+let products=[];
+
+function load(){
+ try{
+  products=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  if(!Array.isArray(products))products=[];
+ }catch(e){products=[];}
+ render();
+}
+
+function save(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(products));
+ render();
+}
+
+function resetForm(){
+ document.getElementById("productForm").reset();
+ document.getElementById("productId").value="";
+ document.getElementById("formTitle").textContent="Add New Product";
+ document.getElementById("stock").value=0;
+}
+
+document.getElementById("productForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const id=document.getElementById("productId").value;
+ const name=document.getElementById("name").value.trim();
+ const category=document.getElementById("category").value;
+ const priceValue=document.getElementById("price").value;
+ const stock=Number(document.getElementById("stock").value);
+ const description=document.getElementById("description").value.trim();
+
+ if(!name||!Number.isInteger(stock)||stock<0){
+  alert("Enter a valid product name and stock quantity.");
+  return;
+ }
+
+ const item={
+  id:id||("DJ-"+Date.now()),
+  name:name,
+  category:category,
+  price:priceValue===""?null:Number(priceValue),
+  stock:stock,
+  description:description
+ };
+
+ if(id){
+  const index=products.findIndex(p=>p.id===id);
+  if(index!==-1)products[index]=item;
+ }else{
+  products.push(item);
+ }
+
+ save();
+ resetForm();
+ alert("Product saved successfully.");
+});
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function render(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+  p.name.toLowerCase().includes(term)||
+  p.category.toLowerCase().includes(term)
+ );
+
+ document.getElementById("productRows").innerHTML=filtered.map(p=>`
+  <tr>
+   <td>${escapeHTML(p.name)}</td>
+   <td>${escapeHTML(p.category)}</td>
+   <td>${p.price===null?"Price on request":"₦"+Number(p.price).toLocaleString("en-NG")}</td>
+   <td>${p.stock}</td>
+   <td>
+    <div class="actions">
+     <button class="gold" onclick="editProduct('${p.id}')">Edit</button>
+     <button class="danger" onclick="deleteProduct('${p.id}')">Delete</button>
+    </div>
+   </td>
+  </tr>`).join("");
+
+ document.getElementById("emptyMessage").style.display=filtered.length?"none":"block";
+ document.getElementById("productCount").textContent=products.length;
+ document.getElementById("stockCount").textContent=products.reduce((s,p)=>s+Number(p.stock||0),0);
+ document.getElementById("pricedCount").textContent=products.filter(p=>p.price!==null&&p.price!==undefined).length;
+}
+
+function editProduct(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ document.getElementById("productId").value=p.id;
+ document.getElementById("name").value=p.name;
+ document.getElementById("category").value=p.category;
+ document.getElementById("price").value=p.price??"";
+ document.getElementById("stock").value=p.stock;
+ document.getElementById("description").value=p.description||"";
+ document.getElementById("formTitle").textContent="Edit Product";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteProduct(id){
+ if(!confirm("Delete this product?"))return;
+ products=products.filter(p=>p.id!==id);
+ save();
+}
+
+function exportData(){
+ const blob=new Blob([JSON.stringify(products,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="desanj-products-backup.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function importData(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data)||!data.every(p=>p.id&&p.name&&p.category))throw new Error();
+   if(!confirm("Replace the current catalogue with this backup?"))return;
+   products=data;
+   save();
+   alert("Backup restored successfully.");
+  }catch(e){alert("Invalid backup file.");}
+  event.target.value="";
+ };
+ reader.readAsText(file);
+}
+
+load();
+</script>
+</body>
+</html>
